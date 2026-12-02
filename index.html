@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#123b32">
+<meta name="description" content="Welcome to A.M.M.H.S.S. Edayarnmula.">
+
+<title>A.M.M.H.S.S. Edayarnmula</title>
+
+<link rel="icon" href="assets/favicon.svg">
+
+<style>
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f7f6f0;
+    --surface: #ffffff;
+    --card: #f0f3ed;
+    --text: #1c2d28;
+    --muted: #66746e;
+    --primary: #123b32;
+    --secondary: #1d5a4b;
+    --gold: #e7bd70;
+    --border: #e3e8e1;
+    --shadow: rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #101916;
+    --surface: #19241f;
+    --card: #222f29;
+    --text: #edf3ef;
+    --muted: #aab9b0;
+    --primary: #a4d5bd;
+    --secondary: #8ac5a7;
+    --gold: #e7bd70;
+    --border: #34453b;
+    --shadow: rgba(0,0,0,0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Noto Sans Malayalam",
+                 "Nirmala UI", sans-serif;
+    transition: background .25s, color .25s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1160px, calc(100% - 36px));
+    margin: auto;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+    background: #0d2924;
+    color: #e8f0ec;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.topbar .container {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px var(--shadow);
+}
+
+.nav {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 9px;
+}
+
+.brand strong {
+    color: var(--primary);
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.navlinks a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.navlinks a:hover {
+    color: var(--secondary);
+}
+
+.navlinks .staff-btn {
+    background: #123b32;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 30px;
+}
+
+/* Theme selector */
+
+.theme-select {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    border-radius: 10px;
+    font: inherit;
+    cursor: pointer;
+    max-width: 125px;
+}
+
+.menu-btn {
+    display: none;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,31,26,.90),
+            rgba(8,31,26,.65),
+            rgba(8,31,26,.12)
+        ),
+        url("assets/school-campus.webp")
+        center / cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 720px;
+    padding: 90px 0;
+}
+
+.kicker {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.08;
+    margin: 24px 0;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+    font-size: .68em;
+    letter-spacing: -1px;
+    margin-top: 12px;
+}
+
+.hero p {
+    max-width: 570px;
+    color: #e5eee9;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 30px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #192d26;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.label {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    color: var(--primary);
+    margin: 15px 0 20px;
+    line-height: 1.2;
+}
+
+.section p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* About */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.quote {
+    background: var(--card);
+    padding: 38px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+}
+
+.quote strong {
+    font-size: 22px;
+    color: var(--primary);
+    line-height: 1.6;
+}
+
+/* =========================
+   QUICK LINKS
+========================= */
+
+.quick {
+    background: var(--surface);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--shadow);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.card .arrow {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+/* =========================
+   CAMPUS
+========================= */
+
+.campus-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #123b32;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.campus-box img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+
+.campus-content {
+    padding: 45px;
+    align-self: center;
+    color: white;
+}
+
+.campus-content h2 {
+    color: white;
+}
+
+.campus-content p {
+    color: #dce9e2;
+}
+
+/* =========================
+   SOCIAL MEDIA
+========================= */
+
+.social {
+    background: var(--surface);
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 23px;
+    border-radius: 13px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 750;
+    transition: .2s;
+}
+
+.social-links a:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+}
+
+.social-links img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+}
+
+[data-theme="dark"] .social-links img {
+    filter: invert(1);
+}
+
+/* =========================
+   LOCATION / MAP
+========================= */
+
+.location {
+    background: var(--bg);
+    text-align: center;
+}
+
+.map-wrap {
+    margin-top: 30px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.map-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+}
+
+.map-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 24px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.map-btn:hover {
+    transform: translateY(-3px);
+}
+
+.contact-box {
+    margin: 30px auto 0;
+    max-width: 420px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.contact-box h3 {
+    margin-bottom: 8px;
+}
+
+.contact-box a {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+[data-theme="dark"] .contact-box a {
+    color: var(--gold);
+}
+
+@media(max-width: 600px) {
+    .map-wrap iframe {
+        height: 320px;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #0d2924;
+    color: #dce9e2;
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 850px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navlinks {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+
+    .about-grid,
+    .campus-box {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .brand strong {
+        font-size: 11px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .theme-select {
+        max-width: 105px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .campus-content {
+        padding: 30px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+<!-- Detect saved/system theme before rendering -->
+<script>
+(function() {
+    const saved = localStorage.getItem("amm-theme") || "system";
+
+    const systemDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    const theme = saved === "system"
+        ? (systemDark ? "dark" : "light")
+        : saved;
+
+    document.documentElement.dataset.theme = theme;
+})();
+</script>
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+    <div class="container">
+        <span>A.M.M.H.S.S. Edayarnmula</span>
+        <span>Learning • Growth • Community</span>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container nav">
+
+    <a href="index.html" class="brand">
+
+        <img src="assets/school-logo.jpeg"
+             alt="School emblem">
+
+        <div>
+            <strong>A.M.M.H.S.S. EDAYARNMULA</strong>
+            <small>Official School Website</small>
+        </div>
+
+    </a>
+
+    <nav class="navlinks" id="navlinks">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#campus">Our Campus</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+
+        <a href="teachers.html" class="staff-btn">
+            Teachers & Staff ↗
+        </a>
+
+    </nav>
+
+    <select id="themeSelect"
+            class="theme-select"
+            aria-label="Choose website theme">
+
+        <option value="system">💻 System</option>
+        <option value="light">☀️ Light</option>
+        <option value="dark">🌙 Dark</option>
+
+    </select>
+
+    <button class="menu-btn"
+            id="menuBtn"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="kicker">
+                Welcome to our school
+            </div>
+
+            <h1>
+                A.M.M.H.S.S.
+                <span>EDAYARNMULA</span>
+            </h1>
+
+            <p>
+                A place to learn, discover, grow and build
+                a brighter tomorrow.
+
+                Explore our school, meet our teachers and
+                become part of our wonderful school community.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="teachers.html"
+                   class="btn btn-primary">
+                    Meet Our Teachers ↗
+                </a>
+
+                <a href="#about"
+                   class="btn btn-outline">
+                    Discover Our School
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="container about-grid">
+
+    <div>
+
+        <div class="label">About Our School</div>
+
+        <h2>
+            Learning that helps every student grow.
+        </h2>
+
+        <p>
+            Welcome to the official website of
+            A.M.M.H.S.S. Edayarnmula.
+
+            This website is a place for students,
+            parents, teachers and well-wishers to
+            connect with our school community.
+
+            We are building this platform to share
+            useful school information and celebrate
+            the people who make our campus special.
+        </p>
+
+    </div>
+
+    <div class="quote">
+
+        <strong>
+            "Every learner has the potential
+            to make a difference."
+        </strong>
+
+        <br><br>
+
+        <p>A.M.M.H.S.S. Edayarnmula</p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- QUICK LINKS -->
+
+<section class="section quick">
+
+<div class="container">
+
+    <div class="section-heading">
+
+        <div class="label">Explore</div>
+
+        <h2>Discover Our School</h2>
+
+        <p>
+            Explore the people and places that make
+            our school community special.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <a href="teachers.html" class="card">
+
+            <div class="card-icon">👨‍🏫</div>
+
+            <h3>Teachers & Staff</h3>
+
+            <p>
+                Meet our teaching and non-teaching staff.
+            </p>
+
+            <span class="arrow">
+                Explore directory →
+            </span>
+
+        </a>
+
+        <a href="#campus" class="card">
+
+            <div class="card-icon">🏫</div>
+
+            <h3>Our Campus</h3>
+
+            <p>
+                Explore our school building and campus.
+            </p>
+
+            <span class="arrow">
+                View campus →
+            </span>
+
+        </a>
+
+        <a href="#social" class="card">
+
+            <div class="card-icon">🌐</div>
+
+            <h3>Social Media</h3>
+
+            <p>
+                Follow our school on social media
+                for updates and activities.
+            </p>
+
+            <span class="arrow">
+                Follow us →
+            </span>
+
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CAMPUS -->
+
+<section class="section" id="campus">
+
+<div class="container campus-box">
+
+    <img src="assets/school-campus.webp"
+         alt="Aerial view of A.M.M.H.S.S. Edayarnmula campus"
+         loading="lazy">
+
+    <div class="campus-content">
+
+        <div class="label" style="color:#e7bd70">
+            Our Campus
+        </div>
+
+        <h2>
+            A place for learning and memories.
+        </h2>
+
+        <p>
+            Our school campus is at the heart of
+            our community.
+
+            This is where students learn, explore
+            their interests and create lasting memories.
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section class="section social" id="social">
+
+<div class="container">
+
+    <div class="label">Stay Connected</div>
+
+    <h2>Follow Our School</h2>
+
+    <p>
+        Stay connected with A.M.M.H.S.S. Edayarnmula
+        through our official social media accounts.
+    </p>
+
+    <div class="social-links">
+
+        <a href="https://www.instagram.com/ammhss_edayaranmula_1919/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="assets/icons/instagram.png" alt="" width="30" height="30">
+            Instagram
+
+        </a>
+
+        <a href="https://youtube.com/@little_kites_ammhss"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="assets/icons/youtube.png" alt="" width="30" height="30">
+            YouTube
+
+        </a>
+
+        <a href="https://www.facebook.com/groups/ammhss.edayaranmula/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="assets/icons/facebook.png" alt="" width="30" height="30">
+            Facebook
+
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- LOCATION -->
+
+<section class="section location" id="location">
+
+<div class="container">
+
+    <div class="label">Find Us</div>
+
+    <h2>Our Location</h2>
+
+    <p>
+        A.M.M.H.S.S. Edayarnmula, Edayaranmula,
+        Aranmula, Pathanamthitta, Kerala 689532
+    </p>
+
+    <div class="contact-box" id="contact">
+        <h3>Contact Us</h3>
+        <a href="tel:+914682319423">📞 0468 231 9423</a>
+    </div>
+
+    <div class="map-wrap">
+        <iframe
+            src="https://www.google.com/maps?q=9.326482,76.666059&z=16&output=embed"
+            title="Map showing A.M.M.H.S.S. Edayarnmula"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <a class="map-btn"
+       href="https://www.google.com/maps?q=9.326482,76.666059"
+       target="_blank"
+       rel="noopener noreferrer">
+        Open in Google Maps ↗
+    </a>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container footer-content">
+
+    <div>
+        <strong>A.M.M.H.S.S. EDAYARNMULA</strong>
+        <p>Learning • Growth • Community</p>
+    </div>
+
+    <div>
+        <p>
+            © <span id="year"></span>
+            A.M.M.H.S.S. Edayarnmula
+        </p>
+
+        <p>
+            Phone: <a href="tel:+914682319423">0468 231 9423</a>
+        </p>
+
+        <p>
+            <a href="teachers.html">
+                Teachers & Staff Directory
+            </a>
+        </p>
+    </div>
+
+</div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Current year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// Theme management
+
+const themeSelect = document.getElementById("themeSelect");
+
+const systemTheme = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+);
+
+function applyTheme(mode) {
+
+    const actualTheme = mode === "system"
+        ? (systemTheme.matches ? "dark" : "light")
+        : mode;
+
+    document.documentElement.dataset.theme = actualTheme;
+
+    localStorage.setItem("amm-theme", mode);
+
+    themeSelect.value = mode;
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute(
+            "content",
+            actualTheme === "dark" ? "#101916" : "#123b32"
+        );
+}
+
+
+// Load saved preference
+
+const savedTheme =
+    localStorage.getItem("amm-theme") || "system";
+
+applyTheme(savedTheme);
+
+
+// Listen for visitor theme changes
+
+themeSelect.addEventListener("change", function() {
+    applyTheme(this.value);
+});
+
+
+// Automatically update if system theme changes
+
+systemTheme.addEventListener("change", function() {
+
+    const preference =
+        localStorage.getItem("amm-theme") || "system";
+
+    if (preference === "system") {
+        applyTheme("system");
+    }
+
+});
+
+
+// Mobile navigation
+
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", function() {
+
+    const isOpen = navlinks.classList.toggle("open");
+
+    menuBtn.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+});
+
+navlinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navlinks.classList.remove("open");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
